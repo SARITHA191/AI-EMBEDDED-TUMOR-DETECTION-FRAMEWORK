@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result - AI Tumor Detector</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .result-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .scan-preview {
+            background-color: var(--dark-color);
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            border-radius: var(--border-radius);
+            position: relative;
+        }
+
+        .scan-preview img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .overlay-box {
+            position: absolute;
+            border: 2px solid var(--danger-color);
+            background: rgba(220, 53, 69, 0.2);
+            width: 150px;
+            height: 150px;
+            top: 25%;
+            left: 30%;
+        }
+
+        @media (max-width: 900px) {
+            .result-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h3>Tumor Detector</h3>
+            </div>
+            <ul class="sidebar-menu">
+                <li>
+                    <a href="dashboard.html">
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="upload_image.html">
+                        <span>Upload Scan</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="login.html">
+                        <span>Logout</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Navbar -->
+            <header class="navbar">
+                <div class="navbar-title">
+                    <h4>Clinical Dashboard</h4>
+                </div>
+                <div class="navbar-user">
+                    <span>Dr. Smith</span>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <main class="content-area">
+                <div class="page-header">
+                    <div>
+                        <h2>Scan Results: John Doe</h2>
+                        <a href="dashboard.html" style="color: #6c757d; font-size: 0.9rem;">&larr; Back to Dashboard</a>
+                    </div>
+                </div>
+
+                <div class="result-layout">
+                    <!-- Scan Preview Column -->
+                    <div class="card">
+                        <h3 class="card-title">Image Analysis Preview (MRI)</h3>
+                        <div class="scan-preview">
+                            <span style="color: #6c757d;">[Simulated Scan Render with Bounding Box Overlay]</span>
+                            <!-- Placeholder bounding box to demonstrate simulated AI output overlay -->
+                            <div class="overlay-box"></div>
+                        </div>
+                        <div style="margin-top: 15px; font-size: 0.9rem; color: #6c757d;">
+                            <strong>Note:</strong> Original mock file path: <code>/storage/images/mri_001.dcm</code>
+                        </div>
+                    </div>
+
+                    <!-- Prediction Results Column -->
+                    <div class="card">
+                        <h3 class="card-title">AI Prediction Output</h3>
+                        
+                        <div class="score-display score-critical">
+                            85% Risk
+                            <div style="font-size: 1rem; font-weight: normal; color: #6c757d;">Tumor Probability</div>
+                        </div>
+
+                        <div class="detail-row">
+                            <span class="detail-label">Status Check</span>
+                            <span class="detail-value"><span class="badge bg-danger">Tumor Detected</span></span>
+                        </div>
+                        
+                        <div class="detail-row">
+                            <span class="detail-label">Severity Level (1-10)</span>
+                            <span class="detail-value">Level 7</span>
+                        </div>
+
+                        <div class="detail-row">
+                            <span class="detail-label">Algorithm Confidence</span>
+                            <span class="detail-value">High</span>
+                        </div>
+
+                        <div class="detail-row" style="flex-direction: column; align-items: flex-start;">
+                            <span class="detail-label" style="margin-bottom: 5px;">Analysis Remarks</span>
+                            <span class="detail-value" style="font-weight: normal;">Suspicious mass detected in the left frontal lobe. Immediate clinical review strongly advised.</span>
+                        </div>
+
+                        <div style="margin-top: 30px; display: flex; gap: 10px;">
+                            <button class="btn btn-primary" style="flex: 1;">Generate PDF Report</button>
+                            <button class="btn" style="flex: 1; border-color: #ccc;">Request Re-Scan</button>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    <script src="js/prediction.js"></script>
+</body>
+</html>

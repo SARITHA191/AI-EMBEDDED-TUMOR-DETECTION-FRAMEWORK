@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - AI Tumor Detector</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="wrapper">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h3>Tumor Detector</h3>
+            </div>
+            <ul class="sidebar-menu">
+                <li class="active">
+                    <a href="dashboard.html">
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="upload_image.html">
+                        <span>Upload Scan</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="login.html">
+                        <span>Logout</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Navbar -->
+            <header class="navbar">
+                <div class="navbar-title">
+                    <h4>Clinical Dashboard</h4>
+                </div>
+                <div class="navbar-user">
+                    <span>Dr. Smith</span>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <main class="content-area">
+                <div class="page-header">
+                    <h2>Recent Patient Scans</h2>
+                    <a href="upload_image.html" class="btn btn-primary">Upload New Scan</a>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title">Pending & Analyzed Results</h3>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Patient Name</th>
+                                    <th>Modality</th>
+                                    <th>Upload Date</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="scanTableBody">
+                                <tr>
+                                    <td>John Doe</td>
+                                    <td>MRI</td>
+                                    <td>2026-03-12</td>
+                                    <td><span class="badge bg-danger">Critical</span></td>
+                                    <td><a href="prediction_view.html" class="btn btn-sm btn-primary">View Result</a></td>
+                                </tr>
+                                <tr>
+                                    <td>Jane Smith</td>
+                                    <td>CT Scan</td>
+                                    <td>2026-03-12</td>
+                                    <td><span class="badge bg-success">Safe</span></td>
+                                    <td><a href="prediction_view.html" class="btn btn-sm btn-primary">View Result</a></td>
+                                </tr>
+                                <tr>
+                                    <td>Alice Johnson</td>
+                                    <td>X-Ray</td>
+                                    <td>2026-03-11</td>
+                                    <td><span class="badge bg-warning">Pending Review</span></td>
+                                    <td><button class="btn btn-sm btn-primary" disabled>Analyzing...</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
